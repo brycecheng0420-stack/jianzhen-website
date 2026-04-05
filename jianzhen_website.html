@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鑒真大師的偉大航行 ✦ 四年級人文專題</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a0e00;
+    --gold: #c8862a;
+    --gold-light: #f0c96a;
+    --vermillion: #c94a2a;
+    --cream: #fdf5e6;
+    --parchment: #f5e8c8;
+    --teal: #2a7a72;
+    --teal-light: #4eb8ad;
+    --brown: #6b3d1a;
+    --soft-brown: #d9b88a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--brown);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    box-shadow: 0 3px 16px rgba(0,0,0,.35);
+  }
+  nav a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: 'Noto Serif TC', serif;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: .85rem 1.3rem;
+    letter-spacing: .05em;
+    transition: background .2s, color .2s;
+    border-bottom: 3px solid transparent;
+  }
+  nav a:hover {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    border-bottom-color: var(--gold-light);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* ── SECTION LABELS ── */
+  .sec-tag {
+    display: inline-block;
+    background: var(--vermillion);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .3rem .85rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--brown);
+    margin-bottom: 1.25rem;
+  }
+  h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: .65rem;
+  }
+  p { line-height: 1.9; font-size: 1.05rem; color: #3a2810; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(200,134,42,.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(42,122,114,.12) 0%, transparent 50%),
+      var(--parchment);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '東渡';
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(12rem, 22vw, 22rem);
+    font-weight: 900;
+    color: rgba(200,134,42,.08);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -.05em;
+  }
+  .hero-inner { max-width: 720px; }
+  .hero-eyebrow {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-inner h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .hero-inner h1 span { color: var(--vermillion); }
+  .hero-desc {
+    font-size: 1.15rem;
+    line-height: 1.85;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    color: #4a2e10;
+  }
+  .quote-box {
+    border-left: 5px solid var(--gold);
+    padding: 1.1rem 1.5rem;
+    background: rgba(200,134,42,.1);
+    border-radius: 0 8px 8px 0;
+    max-width: 520px;
+  }
+  .quote-box blockquote {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.6;
+    margin-bottom: .5rem;
+  }
+  .quote-box cite {
+    font-size: .85rem;
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ── IMAGE PLACEHOLDER ── */
+  .img-box {
+    background: linear-gradient(135deg, var(--soft-brown) 0%, var(--parchment) 100%);
+    border: 2px dashed var(--soft-brown);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--brown);
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 160px;
+  }
+  .img-box .img-icon { font-size: 2.2rem; opacity: .6; }
+  .img-label {
+    font-size: .72rem;
+    background: var(--gold);
+    color: #fff;
+    padding: .2rem .6rem;
+    border-radius: 20px;
+    letter-spacing: .06em;
+    font-weight: 700;
+  }
+
+  /* ── JOURNEY SECTION ── */
+  #journey { background: var(--brown); }
+  #journey h2, #journey h3 { color: var(--gold-light); }
+  #journey p { color: #e8d5b0; }
+  #journey .sec-tag { background: var(--gold); color: var(--ink); }
+
+  .timeline {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal-light));
+    border-radius: 3px;
+  }
+  .tl-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2.2rem;
+    position: relative;
+    animation: fadeUp .6s ease both;
+  }
+  .tl-item:nth-child(2) { animation-delay: .1s; }
+  .tl-item:nth-child(3) { animation-delay: .2s; }
+  .tl-item:nth-child(4) { animation-delay: .3s; }
+  .tl-item:nth-child(5) { animation-delay: .4s; }
+  .tl-item:nth-child(6) { animation-delay: .5s; }
+  .tl-dot {
+    width: 58px;
+    min-width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--ink);
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--brown), 0 0 0 6px var(--gold);
+  }
+  .tl-dot.fail { background: #8b3a2a; color: #ffd0c8; box-shadow: 0 0 0 4px var(--brown), 0 0 0 6px #8b3a2a; }
+  .tl-dot.success { background: var(--teal-light); box-shadow: 0 0 0 4px var(--brown), 0 0 0 6px var(--teal-light); }
+  .tl-content { padding-top: .5rem; }
+  .tl-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: .4rem;
+  }
+  .tl-desc { font-size: .95rem; color: #d4b888; line-height: 1.75; }
+  .tl-badge {
+    display: inline-block;
+    padding: .15rem .6rem;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 700;
+    margin-left: .5rem;
+    vertical-align: middle;
+  }
+  .badge-fail { background: #8b3a2a; color: #ffd0c8; }
+  .badge-success { background: var(--teal); color: #cff5f1; }
+
+  .spirit-box {
+    margin-top: 2.5rem;
+    background: rgba(200,134,42,.15);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+  }
+  .spirit-box h3 { color: var(--gold-light); margin-bottom: .8rem; }
+  .spirit-box ul { list-style: none; }
+  .spirit-box li {
+    padding: .45rem 0;
+    color: #e8d5b0;
+    font-size: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    line-height: 1.7;
+    border-bottom: 1px solid rgba(200,134,42,.2);
+  }
+  .spirit-box li:last-child { border-bottom: none; }
+  .spirit-box li::before { content: '✦'; color: var(--gold); flex-shrink: 0; margin-top: .1rem; }
+
+  /* ── CONTRIBUTIONS ── */
+  #contributions { background: var(--cream); }
+
+  .contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .contrib-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.8rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(107,61,26,.1);
+    border-top: 5px solid var(--gold);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .contrib-card:nth-child(2) { border-top-color: var(--teal); }
+  .contrib-card:nth-child(3) { border-top-color: var(--vermillion); }
+  .contrib-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 32px rgba(107,61,26,.18);
+  }
+  .card-icon { font-size: 2.2rem; margin-bottom: .8rem; }
+  .contrib-card h3 { font-size: 1.1rem; margin-bottom: 1rem; }
+  .contrib-card:nth-child(2) h3 { color: var(--teal); }
+  .contrib-card:nth-child(3) h3 { color: var(--vermillion); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+  .tag {
+    background: var(--parchment);
+    border: 1px solid var(--soft-brown);
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .2rem .7rem;
+    color: var(--brown);
+  }
+  .contrib-card ul { list-style: none; }
+  .contrib-card li {
+    font-size: .93rem;
+    line-height: 1.75;
+    color: #3a2810;
+    padding: .3rem 0;
+    border-bottom: 1px solid var(--parchment);
+    display: flex;
+    gap: .5rem;
+  }
+  .contrib-card li:last-child { border-bottom: none; }
+  .contrib-card li::before { content: '▸'; color: var(--gold); flex-shrink: 0; }
+  .contrib-card:nth-child(2) li::before { color: var(--teal); }
+  .contrib-card:nth-child(3) li::before { color: var(--vermillion); }
+
+  /* comparison table */
+  .compare-wrap { margin-top: 3rem; overflow-x: auto; }
+  .compare-wrap h3 { color: var(--brown); font-size: 1.2rem; margin-bottom: 1rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(107,61,26,.1);
+  }
+  thead { background: var(--brown); color: var(--gold-light); }
+  th {
+    font-family: 'Noto Serif TC', serif;
+    font-size: .95rem;
+    font-weight: 700;
+    padding: .9rem 1.2rem;
+    text-align: left;
+    letter-spacing: .04em;
+  }
+  td { padding: .8rem 1.2rem; font-size: .93rem; border-bottom: 1px solid var(--parchment); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fdf8f0; }
+  td:first-child { font-weight: 600; color: var(--vermillion); }
+  td:nth-child(2) { color: var(--brown); }
+  td:last-child { color: var(--teal); }
+
+  /* ── LEGACY ── */
+  #legacy {
+    background:
+      linear-gradient(160deg, #f5efe0 0%, #e8dcc4 100%);
+  }
+  .legacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  @media(max-width: 600px) { .legacy-grid { grid-template-columns: 1fr; } }
+  .legacy-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.6rem;
+    box-shadow: 0 3px 16px rgba(107,61,26,.1);
+  }
+  .legacy-card.wide { grid-column: 1 / -1; }
+  .legacy-card h3 { color: var(--brown); margin-bottom: .8rem; font-size: 1.1rem; }
+  .legacy-card p { font-size: .93rem; line-height: 1.8; }
+  .legacy-card ul { list-style: none; margin-top: .6rem; }
+  .legacy-card li {
+    font-size: .93rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--parchment);
+    display: flex;
+    gap: .6rem;
+    line-height: 1.7;
+  }
+  .legacy-card li::before { content: '◆'; color: var(--gold); font-size: .65rem; margin-top: .35rem; flex-shrink: 0; }
+  .legacy-card li:last-child { border-bottom: none; }
+  .title-badge {
+    display: inline-block;
+    background: var(--vermillion);
+    color: #fff;
+    padding: .35rem 1rem;
+    border-radius: 25px;
+    font-size: .88rem;
+    font-weight: 700;
+    margin: .3rem .3rem .3rem 0;
+  }
+
+  /* ── INTERACTIVE ── */
+  #interactive { background: var(--teal); }
+  #interactive h2 { color: var(--gold-light); }
+  #interactive .sec-tag { background: var(--gold); color: var(--ink); }
+  #interactive p { color: #cef0ec; }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+  .q-card {
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    padding: 1.6rem;
+    transition: background .25s, transform .25s;
+  }
+  .q-card:hover {
+    background: rgba(255,255,255,.18);
+    transform: translateY(-3px);
+  }
+  .q-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,.2);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .q-card h3 { color: var(--gold-light); font-size: 1rem; margin-bottom: .7rem; }
+  .q-card p { font-size: .9rem; color: #b8e8e4; line-height: 1.75; }
+  .q-hint {
+    margin-top: .7rem;
+    font-size: .8rem;
+    background: rgba(200,134,42,.2);
+    border-left: 3px solid var(--gold);
+    padding: .5rem .8rem;
+    border-radius: 0 6px 6px 0;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  .hw-box {
+    margin-top: 2.5rem;
+    background: rgba(255,255,255,.08);
+    border: 2px dashed rgba(255,255,255,.3);
+    border-radius: 14px;
+    padding: 1.8rem;
+  }
+  .hw-box h3 { color: var(--gold-light); margin-bottom: 1rem; font-size: 1.1rem; }
+  .hw-list { list-style: none; counter-reset: hw; }
+  .hw-list li {
+    counter-increment: hw;
+    padding: .5rem 0 .5rem 2.5rem;
+    position: relative;
+    font-size: .95rem;
+    color: #cef0ec;
+    line-height: 1.75;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .hw-list li:last-child { border-bottom: none; }
+  .hw-list li::before {
+    content: counter(hw);
+    position: absolute;
+    left: 0;
+    top: .45rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #8a7060;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: .85rem;
+    line-height: 2;
+  }
+  footer strong { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+  }
+  .hero-inner { animation: fadeUp .9s ease; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 700px) {
+    nav a { font-size: .72rem; padding: .75rem .75rem; }
+    #hero::before { font-size: 9rem; right: -5%; }
+    .contrib-grid { grid-template-columns: 1fr; }
+  }
+  @media(max-width: 480px) {
+    nav { flex-wrap: wrap; }
+    nav a { flex: 1 1 auto; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════ NAV -->
+<nav>
+  <a href="#hero">首頁</a>
+  <a href="#journey">六次東渡</a>
+  <a href="#contributions">盛唐寶庫</a>
+  <a href="#legacy">千年遺產</a>
+  <a href="#interactive">互動區</a>
+</nav>
+
+<!-- ════════════════════════════════════════════════ SECTION 1 · HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">✦ 四年級人文專題 ✦ 唐朝文化使者</p>
+    <h1>鑒真大師的<br><span>偉大航行</span></h1>
+    <p class="hero-desc">
+      一位雙眼失明的老和尚，乘著木船，在怒濤驚浪中穿越大海——<br>
+      他帶去的，不只是佛經，而是整個燦爛的唐朝文明。
+    </p>
+    <div class="quote-box">
+      <blockquote>「為是法事也，何惜身命？」</blockquote>
+      <cite>── 鑒真大師 語</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ SECTION 1 · INTRO (below hero) -->
+<section id="intro" style="background:#fff; padding:3.5rem 1.5rem;">
+  <div class="container">
+    <span class="sec-tag">認識鑒真</span>
+    <h2>他是誰？</h2>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+      <div>
+        <p style="margin-bottom:1.2rem;">
+          鑒真（688－763 年）出生於中國<strong>揚州</strong>，是唐朝最著名的高僧之一。他從小就在寺廟長大，不只精通<strong>佛法</strong>，還懂得建築、醫藥、雕刻和書法——簡直是一位全才大師！
+        </p>
+        <p style="margin-bottom:1.2rem;">
+          西元 742 年，來自日本的兩位僧人漂洋過海，特地找到鑒真，誠懇地邀請他去日本傳授佛法。鑒真聽了，毫不猶豫地答應了。
+        </p>
+        <p>就這樣，他開始了一段長達 <strong>12 年、6 次嘗試</strong> 的驚天大冒險！</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="img-box">
+          <span class="img-icon">🖼️</span>
+          <span class="img-label">建議圖片</span>
+          <span>鑒真大師坐像（唐招提寺乾漆像）</span>
+        </div>
+        <div style="background:var(--parchment); border-radius:10px; padding:1.2rem; border-left:4px solid var(--gold);">
+          <h3 style="font-size:.95rem; margin-bottom:.6rem;">📋 鑒真小檔案</h3>
+          <table style="box-shadow:none; background:transparent; font-size:.88rem;">
+            <tr><td style="border:none; padding:.3rem .5rem; font-weight:600; color:var(--brown);">出生年份</td><td style="border:none; padding:.3rem .5rem;">西元 688 年</td></tr>
+            <tr><td style="border:none; padding:.3rem .5rem; font-weight:600; color:var(--brown);">家鄉</td><td style="border:none; padding:.3rem .5rem;">唐朝揚州</td></tr>
+            <tr><td style="border:none; padding:.3rem .5rem; font-weight:600; color:var(--brown);">職業</td><td style="border:none; padding:.3rem .5rem;">高僧 / 建築師 / 醫師</td></tr>
+            <tr><td style="border:none; padding:.3rem .5rem; font-weight:600; color:var(--brown);">主要成就</td><td style="border:none; padding:.3rem .5rem;">六次東渡、建唐招提寺</td></tr>
+            <tr><td style="border:none; padding:.3rem .5rem; font-weight:600; color:var(--brown);">逝世年份</td><td style="border:none; padding:.3rem .5rem;">西元 763 年（在日本）</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ SECTION 2 · JOURNEY -->
+<section id="journey">
+  <div class="container">
+    <span class="sec-tag">冒險旅程</span>
+    <h2>六次東渡的堅持</h2>
+    <p>鑒真從 742 年開始嘗試東渡日本，整整花了 <strong style="color:var(--gold-light);">12 年</strong>，歷經重重磨難……</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot fail">一</div>
+        <div class="tl-content">
+          <div class="tl-title">第一次（742 年）<span class="tl-badge badge-fail">失敗</span></div>
+          <div class="tl-desc">船隊在海上遇到強烈風浪，根本無法出發，加上有人告密，計畫被迫中斷。😔</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot fail">二</div>
+        <div class="tl-content">
+          <div class="tl-title">第二次（743 年）<span class="tl-badge badge-fail">失敗</span></div>
+          <div class="tl-desc">船隊才剛出發，就遭到官府阻攔，又有人再次舉報，無功而返。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot fail">三</div>
+        <div class="tl-content">
+          <div class="tl-title">第三次（744 年）<span class="tl-badge badge-fail">失敗</span></div>
+          <div class="tl-desc">狂風把船吹走，漂流到荒島，好不容易才獲救回來。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot fail">四</div>
+        <div class="tl-content">
+          <div class="tl-title">第四次（748 年）<span class="tl-badge badge-fail">失敗</span></div>
+          <div class="tl-desc">這次最慘！船隊在海上被颶風吹了整整 14 天，漂到海南島。幾十名同伴因病去世，鑒真的眼睛也因長期在烈日下勞累，從此<strong style="color:#ff9a82;">雙目失明</strong>。😢</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot fail">五</div>
+        <div class="tl-content">
+          <div class="tl-title">第五次（753 年 ✕）<span class="tl-badge badge-fail">失敗</span></div>
+          <div class="tl-desc">出發前再遭官府攔截，日本友人荣睿也在途中病逝。鑒真傷心欲絕，但仍未放棄。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot success">六</div>
+        <div class="tl-content">
+          <div class="tl-title">第六次（753 年 12 月）<span class="tl-badge badge-success">✓ 成功！</span></div>
+          <div class="tl-desc">鑒真已年屆 <strong style="color:var(--gold-light);">66 歲</strong>，雙眼全盲，卻終於成功抵達日本！日本天皇率群臣親自迎接，全國上下歡天喜地。🎉</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="spirit-box">
+      <h3>🌊 他為什麼不放棄？</h3>
+      <ul>
+        <li>他相信傳遞知識與文化，比個人的安危更重要。</li>
+        <li>日本人民熱切地等待著他，這份信任成為他最大的力量。</li>
+        <li>每一次失敗，他都把它當成「下一次成功的練習」。</li>
+        <li>即使眼睛看不見，他的心卻始終看著日本的方向。</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:2rem;" class="img-box" style="max-width:100%;">
+      <span class="img-icon">🖼️</span>
+      <span class="img-label">建議圖片</span>
+      <span>六次東渡路線地圖（揚州→日本奈良）</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ SECTION 3 · CONTRIBUTIONS -->
+<section id="contributions">
+  <div class="container">
+    <span class="sec-tag">文化寶庫</span>
+    <h2>盛唐文化的搬運工</h2>
+    <p>鑒真抵達日本後，不只帶去了佛法，他就像一座「活動的唐朝博物館」，把整個大唐的文明精華統統帶了過去！</p>
+
+    <div class="contrib-grid">
+
+      <!-- Card 1 -->
+      <div class="contrib-card">
+        <div class="card-icon">🏯</div>
+        <h3>建築與藝術</h3>
+        <div class="tag-list">
+          <span class="tag">唐式建築</span>
+          <span class="tag">佛像雕刻</span>
+          <span class="tag">寺廟設計</span>
+        </div>
+        <ul>
+          <li>親自監督設計並建造了<strong>唐招提寺</strong>，採用唐朝最精湛的「斗拱」結構，至今已屹立 1,200 年！</li>
+          <li>帶去唐朝的建築工法，讓日本工匠學會如何蓋出雄偉的木造建築。</li>
+          <li>帶去大量<strong>佛像雕刻技術</strong>，奈良時代的寺廟藝術風格深受影響。</li>
+          <li>引入壁畫繪製與金銅工藝，讓日本的寺廟藝術煥然一新。</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="contrib-card">
+        <div class="card-icon">🌿</div>
+        <h3>醫藥與生活</h3>
+        <div class="tag-list">
+          <span class="tag">本草醫學</span>
+          <span class="tag">飲食文化</span>
+          <span class="tag">書法</span>
+        </div>
+        <ul>
+          <li>即使雙目失明，仍能<strong>用鼻子和手</strong>辨別數百種中藥草的真偽，傳授醫藥知識。</li>
+          <li>傳入<strong>製糖技術</strong>與釀造技術，改變了日本人的飲食生活。</li>
+          <li>帶去<strong>豆腐的製作方法</strong>（日本傳統豆腐至今仍稱「唐腐」）。</li>
+          <li>傳授中國書法藝術，鑒真帶去的王羲之字帖成為日本書法的珍寶。</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="contrib-card">
+        <div class="card-icon">🎋</div>
+        <h3>社會影響</h3>
+        <div class="tag-list">
+          <span class="tag">節日習俗</span>
+          <span class="tag">律宗佛法</span>
+          <span class="tag">教育制度</span>
+        </div>
+        <ul>
+          <li>帶去<strong>端午節</strong>等唐朝節慶習俗，這些節日在日本沿用至今。</li>
+          <li>建立日本第一個正式的戒律制度（律宗），讓佛教在日本有了嚴格規範。</li>
+          <li>開辦講堂，親自教導日本僧侶，培育了一代宗教與文化人才。</li>
+          <li>帶去大量<strong>唐朝典籍</strong>，豐富了日本的知識寶庫。</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 比較表格 -->
+    <div class="compare-wrap">
+      <h3>📊 鑒真帶去了什麼？一目了然！</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>類別</th>
+            <th>具體內容（來自唐朝）</th>
+            <th>對日本的影響</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🏯 建築</td>
+            <td>斗拱工法、木造寺廟設計</td>
+            <td>唐招提寺、奈良建築風格</td>
+          </tr>
+          <tr>
+            <td>🖼️ 藝術</td>
+            <td>佛像雕刻、壁畫、金銅工藝</td>
+            <td>奈良時代的藝術黃金期</td>
+          </tr>
+          <tr>
+            <td>🌿 醫藥</td>
+            <td>本草藥學、藥草辨別技術</td>
+            <td>鑒真被尊為「醫藥之祖」</td>
+          </tr>
+          <tr>
+            <td>🍽️ 飲食</td>
+            <td>製糖、豆腐、味噌釀造</td>
+            <td>日本傳統飲食文化奠基</td>
+          </tr>
+          <tr>
+            <td>🎋 節慶</td>
+            <td>端午節等唐朝節日習俗</td>
+            <td>日本傳統節日文化</td>
+          </tr>
+          <tr>
+            <td>✍️ 文字</td>
+            <td>書法、典籍、佛經抄寫</td>
+            <td>日本書道藝術的起源</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:2rem;" class="img-box">
+      <span class="img-icon">🖼️</span>
+      <span class="img-label">建議圖片</span>
+      <span>唐招提寺金堂外觀 ／ 斗拱結構示意圖</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ SECTION 4 · LEGACY -->
+<section id="legacy">
+  <div class="container">
+    <span class="sec-tag">千年遺產</span>
+    <h2>千年後的影響</h2>
+    <p>鑒真離開中國已超過 1,200 年，但他留下的一切，至今仍清晰可見。</p>
+
+    <div class="legacy-grid" style="margin-top:2rem;">
+
+      <div class="legacy-card">
+        <h3>🏯 唐招提寺：現在怎麼樣了？</h3>
+        <p>鑒真在奈良親手監造的唐招提寺，至今依然屹立！它於 1998 年被列入<strong>聯合國世界文化遺產</strong>，每年吸引數十萬遊客參觀。寺內珍藏著那尊鑒真乾漆坐像，是日本國寶級文物，被視為世界上最精美的古代人像之一。</p>
+        <div class="img-box" style="margin-top:1rem; min-height:120px;">
+          <span class="img-icon">🖼️</span>
+          <span class="img-label">建議圖片</span>
+          <span>唐招提寺現代照片（奈良市）</span>
+        </div>
+      </div>
+
+      <div class="legacy-card">
+        <h3>🌟 鑒真在日本的尊稱</h3>
+        <p>日本人對鑒真充滿感激，給了他許多尊貴的稱號：</p>
+        <div style="margin-top:.8rem;">
+          <span class="title-badge">醫藥之祖</span>
+          <span class="title-badge">律宗開山祖師</span>
+          <span class="title-badge">文化恩人</span>
+          <span class="title-badge">過海大師</span>
+        </div>
+        <p style="margin-top:.8rem;">每年日本都有紀念鑒真的法會，奈良甚至有一條街道以他命名，足見日本人對他的尊敬與懷念。</p>
+      </div>
+
+      <div class="legacy-card wide">
+        <h3>👁️ 為什麼今天在京都、奈良還能看到「唐朝的影子」？</h3>
+        <ul>
+          <li><strong>建築風格：</strong>奈良、京都的古寺廟屋頂、飛簷和斗拱結構，都源自唐朝工法。走進這些城市，就像走進了 1,200 年前的唐朝街道。</li>
+          <li><strong>飲食文化：</strong>日本人日常吃的豆腐、喝的茶道，都可以追溯到鑒真那個年代傳入的唐朝飲食。</li>
+          <li><strong>節日習俗：</strong>日本的端午節（こどもの日）和某些祭典儀式，都保留了唐朝習俗的影子。</li>
+          <li><strong>藝術與書法：</strong>日本的書道、寺廟繪畫風格，深受唐朝藝術薰陶，這一切都從鑒真東渡開始。</li>
+          <li><strong>宗教制度：</strong>日本佛教的戒律規範，至今仍沿用鑒真當年建立的律宗體系。</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ SECTION 5 · INTERACTIVE -->
+<section id="interactive">
+  <div class="container">
+    <span class="sec-tag">互動探索</span>
+    <h2>小小文化觀察員 🔍</h2>
+    <p>讀完鑒真的故事，現在換你來思考看看！試著回答下面的問題，並連結你的預習資料。</p>
+
+    <div class="q-grid">
+
+      <div class="q-card">
+        <div class="q-num">01</div>
+        <h3>🌊 如果你是鑒真，你會繼續嘗試嗎？</h3>
+        <p>前五次失敗，不只是風浪，還有失去同伴、雙眼失明的痛苦。想一想：是什麼樣的信念，讓一個人可以堅持下去？如果換成是你，你還會繼續嗎？為什麼？</p>
+        <div class="q-hint">💡 提示：回想他說的那句話「為是法事也，何惜身命？」——這句話是什麼意思？</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">02</div>
+        <h3>🏯 建築裡的秘密：你找到了嗎？</h3>
+        <p>在預習作業中，你找到了哪些和唐朝建築有關的圖片或介紹？請比較看看：唐招提寺和台灣的廟宇，有哪些地方長得很像？（例如：屋頂的弧度、柱子的排列方式……）</p>
+        <div class="q-hint">💡 提示：找找看「斗拱」這個詞，它是一種木造結構，是中國建築的重要特色！</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">03</div>
+        <h3>🎋 文化是如何「旅行」的？</h3>
+        <p>鑒真帶去了建築、醫藥、飲食和節日。那麼在現代，文化還在繼續「旅行」嗎？你能舉出一個例子，說明某個台灣的習俗或食物，其實是從其他地方傳來的嗎？</p>
+        <div class="q-hint">💡 提示：想一想滷肉飯、年糕、燈籠……這些東西的起源是哪裡呢？</div>
+      </div>
+
+    </div>
+
+    <div class="hw-box">
+      <h3>📚 連結你的預習作業</h3>
+      <ol class="hw-list">
+        <li>找出你預習資料中關於「唐朝建築」的部分，在上面的問題 02 中描述你的發現。</li>
+        <li>查一查：日本的「こどもの日（兒童節）」和中國的端午節有什麼共同點？你能找到鑒真帶去的文化影子嗎？</li>
+        <li>用你自己的話，向同學介紹鑒真帶去日本的「三樣最重要的東西」，並說明你選這三樣的原因。</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <p><strong>鑒真大師的偉大航行</strong> ✦ 四年級人文學科專題教學網站</p>
+  <p>「為是法事也，何惜身命？」── 讓我們一起記住這位橫跨大海的文化使者。</p>
+  <p style="margin-top:.8rem; font-size:.78rem;">內容適合國小四年級 ✦ 素材圖片請依版權規範另行取得</p>
+</footer>
+
+</body>
+</html>
